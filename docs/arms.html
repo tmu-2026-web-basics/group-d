@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arms | Arsenal</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="page page--arms">
+
+   <!-- 固定サイドレール：上=TOPへ戻る／中央=ハンバーガー／下=武器一覧へ -->
+<div class="side-rail">
+  <a href="index.html" class="side-rail__top" aria-label="トップへ戻る">
+   
+    <span>A</span>
+  </a>
+
+  <button class="side-rail__hamburger" id="hamburgerBtn" aria-label="メニューを開く" aria-expanded="false">
+    <span class="bar"></span>
+    <span class="bar"></span>
+    <span class="bar"></span>
+  </button>
+
+  <a href="arms.html" class="side-rail__bottom">
+    <span>ARMS</span>
+  
+  </a>
+</div>
+
+<!-- モバイル用の代替ボタン（760px以下でサイドレールの代わりに表示） -->
+<button class="mobile-hamburger" id="mobileHamburgerBtn" aria-label="メニューを開く" aria-expanded="false">
+  <span class="bar"></span>
+  <span class="bar"></span>
+  <span class="bar"></span>
+</button>
+
+<a href="index.html" class="mobile-top-btn" aria-label="トップへ戻る">
+  <span class="side-rail__arrow"></span>
+</a>
+
+<!-- ハンバーガーから開くスライドナビ -->
+<nav class="nav-panel" id="navPanel">
+  <ul>
+    <li><a href="index.html">HOME</a></li>
+    <li><a href="index.html#enemy">ENEMY</a></li>
+    <li><a href="arms.html">ARMS</a></li>
+  </ul>
+</nav>
+<div class="nav-overlay" id="navOverlay"></div>
+
+
+  <main>
+    <header class="page-heading layout-container">
+      <h1>Arms</h1>
+    </header>
+    <section class="arms-list section layout-container" aria-labelledby="arms-title">
+      <h2 id="arms-title" class="section-title">武器一覧</h2>
+      <div class="weapon-grid weapon-grid--list">
+        <a class="weapon-card" href="weapon/weapon1.html"><img src="images/shadow/shadow-kurumi1.jpg"
+            alt="リキュア・ハザード"><span>リキュア・ハザード</span></a>
+        <a class="weapon-card" href="weapon/weapon2.html"><img src="images/shadow/shadow-kurumi2.jpg"
+            alt="シンクロナイズド・ループ"><span>シンクロナイズド・ループ</span></a>
+        <a class="weapon-card" href="weapon/weapon3.html"><img src="images/shadow/shadow-nanako1.jpg"
+            alt="ヒートブロワー"><span>ヒートブロワー</span></a>
+        <a class="weapon-card" href="weapon/weapon4.html"><img src="images/shadow/shadow-nanako2.jpg"
+            alt="サーマルプレッサー"><span>サーマルプレッサー</span></a>
+        <a class="weapon-card" href="weapon/weapon5.html"><img src="images/shadow/shadow-atsuya1.jpg"
+            alt="サーモスプラッシュ"><span>サーモスプラッシュ</span></a>
+        <a class="weapon-card" href="weapon/weapon6.html"><img src="images/shadow/shadow-atsuya2.jpg"
+            alt="ハッシュドポンプ"><span>ハッシュドポンプ</span></a>
+        <a class="weapon-card" href="weapon/weapon7.html"><img src="images/shadow/shadow-konosuke1.jpg"
+            alt="救済の雷"><span>救済の雷</span></a>
+        <a class="weapon-card" href="weapon/weapon8.html"><img src="images/shadow/shadow-konosuke2.jpg"
+            alt="ハリセンボン"><span>ハリセンボン</span></a>
+        <a class="weapon-card" href="weapon/weapon9.html"><img src="images/shadow/shadow-ryota1.jpg"
+            alt="ロールランドリー"><span>ロールランドリー</span></a>
+        <a class="weapon-card" href="weapon/weapon10.html"><img src="images/shadow/shadow-ryota2.jpg"
+            alt="クリーンガン"><span>クリーンガン</span></a>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <a href="index.html" class="site-footer__brand">Arsenal</a>
+    <div class="site-footer__nav" aria-label="フッターナビゲーション">
+      <div class="site-footer__buki">
+        <li class="site-footer__title"><a href="arms.html">武器一覧</a></li>
+      </div>
+      <div class="site-footer__group">
+        <ul class="site-footer__list">
+          <li><a href="weapon/weapon1.html" class="site-footer__link">武器1</a></li>
+          <li><a href="weapon/weapon2.html" class="site-footer__link">武器2</a></li>
+          <li><a href="weapon/weapon3.html" class="site-footer__link">武器3</a></li>
+          <li><a href="weapon/weapon4.html" class="site-footer__link">武器4</a></li>
+          <li><a href="weapon/weapon5.html" class="site-footer__link">武器5</a></li>
+        </ul>
+      </div>
+      <div class="site-footer__group">
+        <ul class="site-footer__list">
+          <li><a href="weapon/weapon6.html" class="site-footer__link">武器6</a></li>
+          <li><a href="weapon/weapon7.html" class="site-footer__link">武器7</a></li>
+          <li><a href="weapon/weapon8.html" class="site-footer__link">武器8</a></li>
+          <li><a href="weapon/weapon9.html" class="site-footer__link">武器9</a></li>
+          <li><a href="weapon/weapon10.html" class="site-footer__link">武器10</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <script src="js/main.js"></script>
+</body>
+
+</html>
