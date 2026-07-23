@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Battle | Arsenal</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="page page--battle">
+
+
+
+
+  <!-- 固定サイドレール：上=TOPへ戻る／中央=ハンバーガー／下=武器一覧へ -->
+<div class="side-rail">
+  <a href="index.html" class="side-rail__top" aria-label="トップへ戻る">
+    <span class="side-rail__arrow"></span>
+    <span>A</span>
+  </a>
+
+  <button class="side-rail__hamburger" id="hamburgerBtn" aria-label="メニューを開く" aria-expanded="false">
+    <span class="bar"></span>
+    <span class="bar"></span>
+    <span class="bar"></span>
+  </button>
+
+  <a href="arms.html" class="side-rail__bottom">
+    <span>ARMS</span>
+    <span class="side-rail__arrow"></span>
+  </a>
+</div>
+
+<!-- モバイル用の代替ボタン（760px以下でサイドレールの代わりに表示） -->
+<button class="mobile-hamburger" id="mobileHamburgerBtn" aria-label="メニューを開く" aria-expanded="false">
+  <span class="bar"></span>
+  <span class="bar"></span>
+  <span class="bar"></span>
+</button>
+
+<a href="index.html" class="mobile-top-btn" aria-label="トップへ戻る">
+  <span class="side-rail__arrow"></span>
+</a>
+
+<!-- ハンバーガーから開くスライドナビ -->
+<nav class="nav-panel" id="navPanel">
+  <ul>
+    <li><a href="index.html">HOME</a></li>
+    <li><a href="index.html#enemy">ENEMY</a></li>
+    <li><a href="arms.html">ARMS</a></li>
+  </ul>
+</nav>
+<div class="nav-overlay" id="navOverlay"></div>
+
+
+
+
+  <main>
+    <header class="page-heading layout-container">
+      <h1>Battle</h1>
+    </header>
+    <section class="battle layout-container" aria-label="戦闘画面">
+      <div class="battle__stage">
+        <img src="images/boss.jpg" alt="怪物との戦闘">
+        <div class="battle-result" id="battleResult">
+          <div class="battle-result__box">
+            <p class="battle-result__title" id="battleResultTitle">Victory</p>
+            <p class="battle-result__desc" id="battleResultDesc"></p>
+            <a href="end.html" class="button" id="battleResultLink">つづきへ</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="battle__status">
+        <div class="battle-hp battle-hp--enemy">
+          <p class="battle-hp__name" id="enemyName">怪物 XXX</p>
+          <div class="battle-hp__track">
+            <div class="battle-hp__fill" id="enemyHPFill"></div>
+          </div>
+          <p class="battle-hp__value" id="enemyHPValue">HP 120 / 120</p>
+        </div>
+        <p class="battle__vs">VS</p>
+        <div class="battle-hp battle-hp--hero">
+          <p class="battle-hp__name" id="heroName">勇者</p>
+          <div class="battle-hp__track">
+            <div class="battle-hp__fill" id="heroHPFill"></div>
+          </div>
+          <p class="battle-hp__value" id="heroHPValue">HP 100 / 100</p>
+        </div>
+      </div>
+
+      <div class="battle__weapon">
+        <p class="battle__weapon-label">使用武器</p>
+        <p class="battle__weapon-name" id="weaponName">リキュア・ハザード</p>
+      </div>
+
+      <div class="battle__skills" id="battleSkills"></div>
+
+      <div class="battle__log" id="battleLog"></div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <a href="index.html" class="site-footer__brand">Arsenal</a>
+    <div class="site-footer__nav" aria-label="フッターナビゲーション">
+      <div class="site-footer__buki">
+        <li class="site-footer__title"><a href="arms.html">武器一覧</a></li>
+      </div>
+      <div class="site-footer__group">
+        <ul class="site-footer__list">
+          <li><a href="weapon/weapon1.html" class="site-footer__link">武器1</a></li>
+          <li><a href="weapon/weapon2.html" class="site-footer__link">武器2</a></li>
+          <li><a href="weapon/weapon3.html" class="site-footer__link">武器3</a></li>
+          <li><a href="weapon/weapon4.html" class="site-footer__link">武器4</a></li>
+          <li><a href="weapon/weapon5.html" class="site-footer__link">武器5</a></li>
+        </ul>
+      </div>
+      <div class="site-footer__group">
+        <ul class="site-footer__list">
+          <li><a href="weapon/weapon6.html" class="site-footer__link">武器6</a></li>
+          <li><a href="weapon/weapon7.html" class="site-footer__link">武器7</a></li>
+          <li><a href="weapon/weapon8.html" class="site-footer__link">武器8</a></li>
+          <li><a href="weapon/weapon9.html" class="site-footer__link">武器9</a></li>
+          <li><a href="weapon/weapon10.html" class="site-footer__link">武器10</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>
