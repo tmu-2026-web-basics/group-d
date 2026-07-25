@@ -6,25 +6,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Arsenal</title>
 
-
-
-
-
+  <!-- あなたの大切なCSSの読み込み -->
   <link rel="stylesheet" href="css/style.css">
 
-
-
-
-
+  <!-- 【修正点】URLの間違いを直し、英語と日本語（New Tegomin）を1つに綺麗にまとめました -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=New+Tegomin&display=swap" rel="stylesheet">
 </head>
 
 <body class="page page--home">
-
-
-
-
-
-
 
   <!-- 固定サイドレール：上=TOPへ戻る／中央=ハンバーガー／下=武器一覧へ -->
   <!-- 固定サイドレール：上=TOPへ戻る／中央=ハンバーガー／下=武器一覧へ -->
@@ -34,9 +25,6 @@
       <!-- 2. style内の名前を 'Unifraktur Maguntia'（スペースあり）にします -->
       <span>A</span>
     </a>
-
-
-
 
 
     <button class="side-rail__hamburger" id="hamburgerBtn" aria-label="メニューを開く" aria-expanded="false">
@@ -74,36 +62,47 @@
 
 
   <main>
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero__inner layout-container">
-        <h1 id="hero-title" class="hero__title">Arsenal</h1>
+       <section class="hero" aria-labelledby="hero-title">
+         <div class="hero__inner layout-container">
+      <!-- 1. 画像を見出しの前に配置してトップに表示させます -->
+      <div class="top image">
+        <img src="images/top2.jpg">
+      </div>
+        <!-- 後に文字を配置（画像の上に浮かせます） -->
+        <!-- <h1 id="hero-title" class="hero__title">Arsenal</h1> -->
+        <!-- 3. 【追加】画像の上に載せる、全く違うテキスト -->
+        <!-- <p class="hero__extra-text">Arsenal</p> -->
       </div>
     </section>
 
-    <section class="intro section layout-container" aria-labelledby="intro-title">
+
+    <section class="intro section layout-container snap-section" aria-labelledby="intro-title">
       <div class="intro__definition">
-        <h2 id="intro-title" class="section-title">Arsenal</h2>
+        <h2 id="intro-title" class="section-title"><span class="big-letter">A</span>rsenal</h2>
         <p>arsenal : a large group of weapons that someone has<br>Britain's nuclear arsenal<br>a building where weapons
           are stored</p>
       </div>
+      
       <div class="intro__story">
-        <p>20XX年、突然出現した怪物によって人々の日常は壊された。<br>
-          常に怪物に怯えながら生活する日々。これまで多くの人が強力な武器を携えて戦いに挑んだが、<br>
-          ことごとく怪物に倒され、武器は底を尽きてしまった。<br>
+        <p>20XX年、森林伐採のような環境破壊によって街の生態系は人類によって書き換えられてきた。<br>
+          生態系の恨み怨念を一身に請け負った負の感情は姿形を持ち、我々人類の前に立ち塞がる。<br>
+          常に怪物に怯えながら生活する日々。<br>
+          これまで多くの人が強力な武器を携えて戦いに挑んだが、ことごとく怪物に倒され、武器は底を尽きてしまった。<br>
           人々は、怪物に立ち向かうことはできないと悟り、諦めている。<br>
           しかし、人々は元の平穏な生活を求めている。そこで諸君には、勇者として立ち向かい、<br>
           怪物を倒してほしい。武器はもう残っていないため、身の回りにある日用品を武器として使うのだ。</p>
       </div>
     </section>
 
-    <section class="message section layout-container" aria-label="キャッチコピー">
+    <section class="message section layout-container snap-section" aria-label="キャッチコピー">
       <p class="message__text">日用品とともに、いざ、怪物退治へ！</p>
     </section>
 
-    <section class="enemy section layout-container" id="enemy" aria-labelledby="enemy-title">
+    <section class="enemy section layout-container snap-section" id="enemy" aria-labelledby="enemy-title">
       <div class="enemy__image boss"><img src="images/boss.jpg" alt="怪物のイメージ"></div>
       <div class="enemy__details">
-        <h2 id="enemy-title" class="section-title">敵情報</h2>
+<h2 id="enemy-title" class="section-title"><span class="big-letter">E</span>nemy</h2>
+
         <dl class="info-list">
           <div>
             <dt>名前</dt>
@@ -126,10 +125,12 @@
             <dd>水</dd>
           </div>
         </dl>
+ 
       </div>
+
     </section>
 
-    <section class="weapons-preview section layout-container" aria-labelledby="weapons-title">
+    <section class="weapons-preview section layout-container snap-section" aria-labelledby="weapons-title">
       <h2 id="weapons-title" class="sr-only">武器一覧</h2>
       <div class="slider-container">
         <!-- クラス名を weapon-grid に統合し、JSで動かすための id を付与しています -->
@@ -152,32 +153,48 @@
       <a class="text-link" href="arms.html">武器一覧へ</a>
     </section>
   </main>
-  <footer class="site-footer">
+    
+    <footer class="site-footer">
     <a href="index.html" class="site-footer__brand">Arsenal</a>
+    
+    <!-- 【追加】アーセナルの真下に箇条書きで配置 -->
+    <ul class="site-footer__member-list">
+      <li class="site-footer__member-title">creators</li>
+      <li>近藤　胡美</li>
+      <li>伊勢　奈那子</li>
+      <li>本田　敦也</li>
+      <li>三浦　幸之助</li>
+      <li>横山　亮太</li>
+    </ul>
+
     <div class="site-footer__nav" aria-label="フッターナビゲーション">
       <div class="site-footer__buki">
-        <li class="site-footer__title"><a href="arms.html">武器一覧</a></li>
-      </div>
-      <div class="site-footer__group">
-        <ul class="site-footer__list">
-          <li><a href="weapon/weapon1.html" class="site-footer__link">武器1</a></li>
-          <li><a href="weapon/weapon2.html" class="site-footer__link">武器2</a></li>
-          <li><a href="weapon/weapon3.html" class="site-footer__link">武器3</a></li>
-          <li><a href="weapon/weapon4.html" class="site-footer__link">武器4</a></li>
-          <li><a href="weapon/weapon5.html" class="site-footer__link">武器5</a></li>
+        <ul>
+          <li class="site-footer__title"><a href="arms.html">武器一覧</a></li>
         </ul>
       </div>
       <div class="site-footer__group">
         <ul class="site-footer__list">
-          <li><a href="weapon/weapon6.html" class="site-footer__link">武器6</a></li>
-          <li><a href="weapon/weapon7.html" class="site-footer__link">武器7</a></li>
-          <li><a href="weapon/weapon8.html" class="site-footer__link">武器8</a></li>
-          <li><a href="weapon/weapon9.html" class="site-footer__link">武器9</a></li>
-          <li><a href="weapon/weapon10.html" class="site-footer__link">武器10</a></li>
+          <li><a href="weapon/weapon1.html" class="site-footer__link">リキュア・ハザード</a></li>
+          <li><a href="weapon/weapon2.html" class="site-footer__link">シンクロナイズド・ループ</a></li>
+          <li><a href="weapon/weapon3.html" class="site-footer__link">ヒートブロワー</a></li>
+          <li><a href="weapon/weapon4.html" class="site-footer__link">サーマルプレッサー</a></li>
+          <li><a href="weapon/weapon5.html" class="site-footer__link">サーモスプラッシュ</a></li>
+        </ul>
+      </div>
+      <div class="site-footer__group">
+        <ul class="site-footer__list">
+          <li><a href="weapon/weapon6.html" class="site-footer__link">ハッシュドポンプ</a></li>
+          <li><a href="weapon/weapon7.html" class="site-footer__link">救済の雷</a></li>
+          <li><a href="weapon/weapon8.html" class="site-footer__link">ハリセンボン</a></li>
+          <li><a href="weapon/weapon9.html" class="site-footer__link">ロールランドリー</a></li>
+          <li><a href="weapon/weapon10.html" class="site-footer__link">クリーンガン</a></li>
         </ul>
       </div>
     </div>
   </footer>
+
+
 
   <script src="js/main.js"></script>
 

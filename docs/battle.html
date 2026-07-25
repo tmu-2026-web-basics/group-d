@@ -6,6 +6,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Battle | Arsenal</title>
   <link rel="stylesheet" href="css/style.css">
+    <!-- 【修正点】URLの間違いを直し、英語と日本語（New Tegomin）を1つに綺麗にまとめました -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=New+Tegomin&display=swap" rel="stylesheet">
 </head>
 
 <body class="page page--battle">
@@ -16,7 +20,7 @@
   <!-- 固定サイドレール：上=TOPへ戻る／中央=ハンバーガー／下=武器一覧へ -->
 <div class="side-rail">
   <a href="index.html" class="side-rail__top" aria-label="トップへ戻る">
-    <span class="side-rail__arrow"></span>
+   
     <span>A</span>
   </a>
 
@@ -28,7 +32,7 @@
 
   <a href="arms.html" class="side-rail__bottom">
     <span>ARMS</span>
-    <span class="side-rail__arrow"></span>
+
   </a>
 </div>
 
@@ -61,15 +65,19 @@
       <h1>Battle</h1>
     </header>
     <section class="battle layout-container" aria-label="戦闘画面">
-      <div class="battle__stage">
-        <img src="images/boss.jpg" alt="怪物との戦闘">
-        <div class="battle-result" id="battleResult">
-          <div class="battle-result__box">
-            <p class="battle-result__title" id="battleResultTitle">Victory</p>
-            <p class="battle-result__desc" id="battleResultDesc"></p>
-            <a href="end.html" class="button" id="battleResultLink">つづきへ</a>
+      <div class="battle__top">
+        <div class="battle__stage">
+          <img src="images/boss.jpg" alt="怪物との戦闘">
+          <div class="battle-result" id="battleResult">
+            <div class="battle-result__box">
+              <p class="battle-result__title" id="battleResultTitle">Victory</p>
+              <p class="battle-result__desc" id="battleResultDesc"></p>
+              <a href="end.html" class="button" id="battleResultLink">つづきへ</a>
+            </div>
           </div>
         </div>
+
+        <div class="battle__log" id="battleLog"></div>
       </div>
 
       <div class="battle__status">
@@ -96,32 +104,42 @@
       </div>
 
       <div class="battle__skills" id="battleSkills"></div>
-
-      <div class="battle__log" id="battleLog"></div>
     </section>
   </main>
   <footer class="site-footer">
     <a href="index.html" class="site-footer__brand">Arsenal</a>
+
+    <!-- 【追加】アーセナルの真下に箇条書きで配置 -->
+    <ul class="site-footer__member-list">
+      <li class="site-footer__member-title">creators</li>
+      <li>近藤　胡美</li>
+      <li>伊勢　奈那子</li>
+      <li>本田　敦也</li>
+      <li>三浦　幸之助</li>
+      <li>横山　亮太</li>
+    </ul>
     <div class="site-footer__nav" aria-label="フッターナビゲーション">
       <div class="site-footer__buki">
-        <li class="site-footer__title"><a href="arms.html">武器一覧</a></li>
-      </div>
-      <div class="site-footer__group">
-        <ul class="site-footer__list">
-          <li><a href="weapon/weapon1.html" class="site-footer__link">武器1</a></li>
-          <li><a href="weapon/weapon2.html" class="site-footer__link">武器2</a></li>
-          <li><a href="weapon/weapon3.html" class="site-footer__link">武器3</a></li>
-          <li><a href="weapon/weapon4.html" class="site-footer__link">武器4</a></li>
-          <li><a href="weapon/weapon5.html" class="site-footer__link">武器5</a></li>
+        <ul>
+          <li class="site-footer__title"><a href="arms.html">武器一覧</a></li>
         </ul>
       </div>
       <div class="site-footer__group">
         <ul class="site-footer__list">
-          <li><a href="weapon/weapon6.html" class="site-footer__link">武器6</a></li>
-          <li><a href="weapon/weapon7.html" class="site-footer__link">武器7</a></li>
-          <li><a href="weapon/weapon8.html" class="site-footer__link">武器8</a></li>
-          <li><a href="weapon/weapon9.html" class="site-footer__link">武器9</a></li>
-          <li><a href="weapon/weapon10.html" class="site-footer__link">武器10</a></li>
+          <li><a href="weapon/weapon1.html" class="site-footer__link">リキュア・ハザード</a></li>
+          <li><a href="weapon/weapon2.html" class="site-footer__link">シンクロナイズド・ループ</a></li>
+          <li><a href="weapon/weapon3.html" class="site-footer__link">ヒートブロワー</a></li>
+          <li><a href="weapon/weapon4.html" class="site-footer__link">サーマルプレッサー</a></li>
+          <li><a href="weapon/weapon5.html" class="site-footer__link">サーモスプラッシュ</a></li>
+        </ul>
+      </div>
+      <div class="site-footer__group">
+        <ul class="site-footer__list">
+          <li><a href="weapon/weapon6.html" class="site-footer__link">ハッシュドポンプ</a></li>
+          <li><a href="weapon/weapon7.html" class="site-footer__link">救済の雷</a></li>
+          <li><a href="weapon/weapon8.html" class="site-footer__link">ハリセンボン</a></li>
+          <li><a href="weapon/weapon9.html" class="site-footer__link">ロールランドリー</a></li>
+          <li><a href="weapon/weapon10.html" class="site-footer__link">クリーンガン</a></li>
         </ul>
       </div>
     </div>

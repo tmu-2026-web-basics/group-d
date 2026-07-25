@@ -6,9 +6,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Arms | 救済の雷</title>
   <link rel="stylesheet" href="../css/style.css">
+  <!-- 【修正点】URLの間違いを直し、英語と日本語（New Tegomin）を1つに綺麗にまとめました -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=New+Tegomin&display=swap"
+    rel="stylesheet">
 </head>
 
-<body class="page page--detail">
+<body class="page page--detail weapon-hero-test">
 
 
 
@@ -60,9 +65,11 @@
     <header class="page-heading layout-container">
       <h1>Arms</h1>
     </header>
-    <article class="weapon-detail layout-container" data-atk="4" data-def="2" data-spd="5" data-sta="1" data-mob="4" data-rng="5">
+    <article class="weapon-detail layout-container" data-atk="4" data-def="2" data-spd="5" data-sta="1" data-mob="4"
+      data-rng="5">
       <section class="weapon-detail__intro" aria-labelledby="weapon-name">
         <div>
+          <span class="weapon-detail__eyebrow">Special Weapon</span>
           <h2 id="weapon-name">救済の雷</h2>
           <p class="weapon-detail__type">光速拘束型</p>
           <p>衣類を型崩れさせずに<br>吊るして収納するための<br>ハンガー。</p>
@@ -70,19 +77,36 @@
         <img class="weapon-detail__image" src="../images/buki/buki-konosuke1.jpg" alt="救済の雷">
       </section>
 
+      <!-- ★ここから丸ごと差し替えます -->
       <section class="ability" aria-labelledby="ability-title">
-        <img class="ability__image" src="../images/buki_top.jpg" alt="パラメーター2">
-        <dl class="ability__list">
-          <div>
-            <dt>スピード</dt>
-            <dd>射程距離に優れる</dd>
-          </div>
-          <div>
-            <dt>持続力</dt>
-            <dd>耐久性はやや低い</dd>
-          </div>
-        </dl>
+
+        <!-- 1. 画像を包む枠を追加しました -->
+        <div class="ability__visual">
+          <!-- style="..." を消して、CSSで完全に制御できるようにしました -->
+          <img class="ability__image" src="../images/parameter/parameter-konosuke1.jpg" alt="救済の雷のパラメーター">
+        </div>
+
+        <!-- 2. 文字を包む枠を追加しました -->
+        <div class="ability__content">
+          <!-- weapon1と同じ見出しを追加してデザインを統一します -->
+          <span class="ability__eyebrow">Performance</span>
+          <h3 id="ability-title">特性の要点</h3>
+
+          <dl class="ability__list">
+            <div>
+              <dt>スピード</dt>
+              <dd>射程距離に優れる</dd>
+            </div>
+            <div>
+              <dt>耐久性</dt>
+              <dd>持続力はやや低い</dd>
+            </div>
+          </dl>
+        </div>
+
       </section>
+      <!-- ★ここまで -->
+
       <section class="technique" aria-labelledby="technique-one">
         <div class="technique__body">
           <h3 id="technique-one">技1　希望の一矢</h3>
@@ -102,7 +126,7 @@
       </section>
       <section class="technique" aria-labelledby="technique-two">
         <div class="technique__body">
-          <h3 id="technique-two">技2　磔</h3>
+          <h3 id="technique-two">技2　円弧</h3>
           <p>近距離・拘束攻撃</p>
           <dl>
             <div>
@@ -111,7 +135,7 @@
             </div>
             <div>
               <dt>攻撃</dt>
-              <dd>袖を通して相手を身動きの取れないよう<br>十字架のように貼り付ける</dd>
+              <dd>高速で回転して敵を切り裂きながら<br>手元まで戻ってくる</dd>
             </div>
           </dl>
         </div>
@@ -121,40 +145,55 @@
       <section class="other-weapons" aria-labelledby="other-title">
         <h3 id="other-title">他の武器一覧</h3>
         <div class="weapon-grid weapon-grid--small">
-          <a class="weapon-card" href="weapon1.html"><img src="../images/shadow/shadow-kurumi1.jpg" alt="リキュア・ハザード"></a><a class="weapon-card"
-            href="weapon2.html"><img src="../images/shadow/shadow-kurumi2.jpg" alt="シンクロナイズド・ループ"></a><a class="weapon-card"
+          <a class="weapon-card" href="weapon1.html"><img src="../images/shadow/shadow-kurumi1.jpg"
+              alt="リキュア・ハザード"></a><a class="weapon-card" href="weapon2.html"><img
+              src="../images/shadow/shadow-kurumi2.jpg" alt="シンクロナイズド・ループ"></a><a class="weapon-card"
             href="weapon3.html"><img src="../images/shadow/shadow-nanako1.jpg" alt="ヒートブロワー"></a><a class="weapon-card"
-            href="weapon4.html"><img src="../images/shadow/shadow-nanako2.jpg" alt="サーマルプレッサー"></a><a class="weapon-card"
-            href="weapon5.html"><img src="../images/shadow/shadow-atsuya1.jpg" alt="サーモスプラッシュ"></a><a class="weapon-card"
-            href="weapon6.html"><img src="../images/shadow/shadow-atsuya2.jpg" alt="ハッシュドポンプ"></a><a class="weapon-card"
+            href="weapon4.html"><img src="../images/shadow/shadow-nanako2.jpg" alt="サーマルプレッサー"></a><a
+            class="weapon-card" href="weapon5.html"><img src="../images/shadow/shadow-atsuya1.jpg"
+              alt="サーモスプラッシュ"></a><a class="weapon-card" href="weapon6.html"><img
+              src="../images/shadow/shadow-atsuya2.jpg" alt="ハッシュドポンプ"></a><a class="weapon-card"
             href="weapon8.html"><img src="../images/shadow/shadow-konosuke2.jpg" alt="ハリセンボン"></a><a class="weapon-card"
             href="weapon9.html"><img src="../images/shadow/shadow-ryota1.jpg" alt="ロールランドリー"></a><a class="weapon-card"
-            href="weapon10.html"><img src="../images/shadow/shadow-ryota2.jpg" alt="クリーンガン"></a></div>
+            href="weapon10.html"><img src="../images/shadow/shadow-ryota2.jpg" alt="クリーンガン"></a>
+        </div>
       </section>
     </article>
   </main>
   <footer class="site-footer">
     <a href="../index.html" class="site-footer__brand">Arsenal</a>
+
+    <!-- 【追加】アーセナルの真下に箇条書きで配置 -->
+    <ul class="site-footer__member-list">
+      <li class="site-footer__member-title">creators</li>
+      <li>近藤　胡美</li>
+      <li>伊勢　奈那子</li>
+      <li>本田　敦也</li>
+      <li>三浦　幸之助</li>
+      <li>横山　亮太</li>
+    </ul>
     <div class="site-footer__nav" aria-label="フッターナビゲーション">
       <div class="site-footer__buki">
-        <li class="site-footer__title"><a href="../arms.html">武器一覧</a></li>
-      </div>
-      <div class="site-footer__group">
-       <ul class="site-footer__list">
-          <li><a href="weapon1.html" class="site-footer__link">武器1</a></li>
-          <li><a href="weapon2.html" class="site-footer__link">武器2</a></li>
-          <li><a href="weapon3.html" class="site-footer__link">武器3</a></li>
-          <li><a href="weapon4.html" class="site-footer__link">武器4</a></li>
-          <li><a href="weapon5.html" class="site-footer__link">武器5</a></li>
+        <ul>
+          <li class="site-footer__title"><a href="../arms.html">武器一覧</a></li>
         </ul>
       </div>
       <div class="site-footer__group">
         <ul class="site-footer__list">
-          <li><a href="weapon6.html" class="site-footer__link">武器6</a></li>
-          <li><a href="weapon7.html" class="site-footer__link">武器7</a></li>
-          <li><a href="weapon8.html" class="site-footer__link">武器8</a></li>
-          <li><a href="weapon9.html" class="site-footer__link">武器9</a></li>
-          <li><a href="weapon10.html" class="site-footer__link">武器10</a></li>
+          <li><a href="weapon1.html" class="site-footer__link">リキュア・ハザード</a></li>
+          <li><a href="weapon2.html" class="site-footer__link">シンクロナイズド・ループ</a></li>
+          <li><a href="weapon3.html" class="site-footer__link">ヒートブロワー</a></li>
+          <li><a href="weapon4.html" class="site-footer__link">サーマルプレッサー</a></li>
+          <li><a href="weapon5.html" class="site-footer__link">サーモスプラッシュ</a></li>
+        </ul>
+      </div>
+      <div class="site-footer__group">
+        <ul class="site-footer__list">
+          <li><a href="weapon6.html" class="site-footer__link">ハッシュドポンプ</a></li>
+          <li><a href="weapon7.html" class="site-footer__link">救済の雷</a></li>
+          <li><a href="weapon8.html" class="site-footer__link">ハリセンボン</a></li>
+          <li><a href="weapon9.html" class="site-footer__link">ロールランドリー</a></li>
+          <li><a href="weapon10.html" class="site-footer__link">クリーンガン</a></li>
         </ul>
       </div>
     </div>

@@ -1,10 +1,13 @@
 @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;600&display=swap');
 
+
+
+
 :root {
   --ink: #111;
   --paper: #fff;
   --pale: #ddd;
-  --rail: #606060;
+  --rail: #000;
 }
 
 * {
@@ -16,13 +19,20 @@ html {
   background: var(--rail);
 }
 
-
+/* サイト全体にフォントを適用する場合 */
+body {
+  font-family: 'IM Fell English SC', serif;
+}
 
 body {
   margin: 0;
   color: var(--ink);
   background: var(--paper);
-  font-family: "Noto Serif JP", "Hiragino Mincho ProN", serif;
+  /* 
+    Google Fontsの仕組みに合わせて、フォント名を設定しました。
+    大文字小文字が混ざっていても、この通りに書けば100%確実に日本語に適用されます！ 
+  */
+  font-family: 'IM Fell English SC', 'New Tegomin', serif;
   font-size: clamp(20px, 1.8vw, 32px);
   line-height: 1.7;
 }
@@ -66,6 +76,7 @@ li {
 .section-title {
   font-size: clamp(64px, 5vw, 120px);
   line-height: 2;
+  color: #000000;
 }
 
 .page-heading {
@@ -78,14 +89,33 @@ li {
   letter-spacing: .13em;
 }
 
-.hero {
-  height: 1080px;
-  background: url("../images/top.jpg") center/cover no-repeat;
+/* 【バトル画面専用】見出しを縮めて技ボタンまでの距離を詰める */
+.page--battle .page-heading {
+  height: 120px;
+  padding-top: 24px;
 }
 
-.hero__inner {
-  padding-top: 54px;
+.page--battle .page-heading h1 {
+  font-size: clamp(40px, 4vw, 64px);
 }
+
+.hero {
+  height: auto;
+  /* 【修正】高さを固定せず、画像やはみ出た文字の量に自動で合わせます */
+  background: none;
+  /* 元の不要な背景指定をクリアします */
+}
+
+/* 1. 画像と文字をまとめる箱を「縮図の基準（コンテナ）」に指定します */
+.hero__inner {
+  position: relative;
+  width: 100%;
+  padding-top: 54px;
+
+  /* 【重要】この箱の横幅を基準にして、中の文字を100%連動させる魔法です */
+  container-type: inline-size;
+}
+
 
 .hero__title {
   font-size: clamp(64px, 5vw, 120px);
@@ -106,16 +136,28 @@ li {
 
 .intro__definition p {
   margin: 26px 0 0;
+  color: #fb0202;
+  margin-top: -50px;
+  /* 下げたい幅を指定します */
 }
 
 .intro__story {
   margin-top: 2px;
+  font-size: clamp(20px, 1.8vw, 32px);
 }
 
 .intro__story p {
   margin: 0 0 29px;
-  font-size: clamp(20px, 1.8vw, 32px);
+  font-size: clamp(20px, 0.5vw, 32px);
   line-height: 1.8;
+  margin-top: 170px;
+  /* 下げたい幅を指定します */
+
+}
+
+.intro_list {
+
+  font-size: clamp(20px, 0.8vw, 32px);
 }
 
 .message {
@@ -127,7 +169,7 @@ li {
 
 .message__text {
   margin: 0;
-  font-size: clamp(25px, 1.1vw, 30px);
+  font-size: clamp(35px, 1.1vw, 40px);
   line-height: 2.1;
   letter-spacing: .08em;
   text-align: center;
@@ -165,7 +207,8 @@ li {
 .ability__list,
 .technique dl,
 .record dl {
-  margin: 26px 0 0;
+  margin: -40px 0 0;
+  font-size: clamp(20px, 0.8vw, 32px);
 }
 
 .info-list div,
@@ -234,7 +277,8 @@ dd {
 .site-footer {
   min-height: 187px;
   padding: 42px 84px;
-  background: var(--pale);
+  background: #333435;
+  color: var(--paper);
   display: flex;
   align-items: start;
   justify-content: space-between;
@@ -245,6 +289,7 @@ dd {
   font-size: clamp(20px, 1.8vw, 28px);
   letter-spacing: .11em;
   flex-shrink: 0;
+  color: var(--paper);
 }
 
 .site-footer__nav {
@@ -293,7 +338,23 @@ dd {
 }
 
 .weapon-grid--list .weapon-card {
-  aspect-ratio: 1 / .92;
+  position: relative;
+  min-height: 0;
+  /* 【修正】共通ルールのmin-height:164pxを解除し、ウィンドウを狭めても画像の上に隙間ができないようにします */
+}
+
+/* imgをflexの伸縮対象から外し、常に正方形(1:1)を保たせます */
+.weapon-grid--list .weapon-card img {
+  height: auto;
+  aspect-ratio: 1 / 1;
+}
+
+/* ラベルはimgの高さに影響させず、画像の下端に重ねて表示します */
+.weapon-grid--list .weapon-card span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
 }
 
 .weapon-detail {
@@ -317,45 +378,97 @@ dd {
   margin: 0 0 22px;
 }
 
+/* 【試験】weapon1.htmlのみ：見出し・武器名の強弱を強める (body.weapon-hero-test) */
+.weapon-hero-test .weapon-detail__eyebrow {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 13px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: #767676;
+}
+
+.weapon-hero-test .weapon-detail__intro h2 {
+  font-size: clamp(56px, 4.23vw, 104px);
+  /* MacBook Pro 14インチ(1512px)で64px */
+  font-weight: 600;
+}
+
+.weapon-hero-test .weapon-detail__type {
+  color: #767676;
+}
+
 .weapon-detail__intro p:last-child {
   margin: 0;
 }
 
 .weapon-detail__image {
-  width: 335px;
-  height: 335px;
+  width: 502.5px;
+  /* 【修正】335pxの1.5倍 */
+  height: 502.5px;
+  /* 【修正】335pxの1.5倍 */
   object-fit: cover;
   background: var(--pale);
 }
 
+/* 1. 全体の横幅を広げ、画像と文字の間の不要な隙間（gap）をギュッと狭くします */
 .ability {
-  width: 70%;
+  width: 100%;
   margin: 58px 0 95px;
   min-height: 370px;
   display: flex;
-  justify-content: space-between;
-  gap: 90px;
+  justify-content: flex-start;
+  /* 左詰めに並べます */
+  align-items: center;
+  gap: 40px;
+  /* 【変更】90pxから40pxに狭めて、その分スペースを作りました */
 }
 
-.ability h3,
-.other-weapons h3 {
+/* 2. 画像の枠の限界サイズを大きく広げます */
+.ability__visual {
+  flex: none;
+  width: 100%;
+  max-width: 600px;
+  /* 【変更】320pxから420pxに大きく引き上げました */
   margin: 0;
-  font-size: clamp(18px, 1.4vw, 24px);
-  font-weight: 400;
 }
 
+/* 3. 文字エリアが残りのスペースを「1行で横に長く」使えるようにします */
+.ability__content {
+  flex: 1;
+  width: 100%;
+  min-width: 300px;
+  /* 文字が潰れないように最低限の幅をキープ */
+}
+
+/* 4. 説明文も含めて、途中で変に改行されるのを防ぎます */
 .ability__list div {
-  margin-top: 18px;
+  display: flex;
+  /* gridからflexに変更して、横に1行で流れるようにします */
+  align-items: center;
+  gap: 15px;
+  white-space: nowrap;
+  /* 【重要】文字全体が絶対に途中で改行されないようにします */
 }
 
 .ability__list dt {
-  width: 110px;
+  width: 100px;
+  /* タイトル（スピード等）の幅 */
+  flex-shrink: 0;
 }
 
+
+/* 【修正】画像を枠いっぱいに強制拡大する設定 */
 .ability__image {
-  max-width: 100%;
+  width: 100%;
+  /* 枠の横幅いっぱいに広げます */
   height: 100%;
+  /* 枠の縦幅いっぱいに広げます */
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  /* 【変更】containからcoverに変えることで、枠いっぱいに拡大されます */
 }
+
 
 .technique {
   display: flex;
@@ -390,11 +503,12 @@ dd {
 
 .technique__image {
   width: 292px;
-  height: 204px;
+  height: 292px;
+  /* 【修正】204pxから292pxにして正方形にします */
   flex: none;
 }
 
-.technique_image img {
+.technique__image img {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -437,6 +551,23 @@ dd {
   text-align: center;
 }
 
+/* ボスをできるだけ中央に保ったまま、右側にログを配置するための3カラムグリッド */
+.battle__top {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 640px) 1fr;
+  align-items: stretch;
+  gap: 32px;
+  margin-bottom: 48px;
+}
+
+.battle__top .battle__stage {
+  grid-column: 2;
+}
+
+.battle__top .battle__log {
+  grid-column: 3;
+}
+
 .battle__stage {
   position: relative;
 }
@@ -445,7 +576,11 @@ dd {
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: contain;
-  background: var(--pale);
+}
+
+/* 【バトル画面専用】技ボタンまでを1画面に収めやすくするための詰め */
+.page--battle .battle__stage>img {
+  aspect-ratio: 4 / 3;
 }
 
 .battle-result {
@@ -490,6 +625,10 @@ dd {
   align-items: center;
   gap: 40px;
   margin: 48px 0;
+}
+
+.page--battle .battle__status {
+  margin: 24px 0;
 }
 
 .battle-hp {
@@ -542,6 +681,10 @@ dd {
 
 .battle__weapon {
   margin: 0 0 56px;
+}
+
+.page--battle .battle__weapon {
+  margin: 0 0 24px;
 }
 
 .battle__weapon-label {
@@ -604,6 +747,18 @@ dd {
   padding-top: 24px;
   text-align: left;
   border-top: 1px solid #d2d2d2;
+}
+
+/* サイドパネル化：中央寄せ・上罫線をやめて、左に罫線を引いた縦パネルにする */
+.battle__top .battle__log {
+  max-width: none;
+  min-height: 0;
+  margin: 0;
+  padding-top: 0;
+  padding-left: 24px;
+  border-top: none;
+  border-left: 1px solid #d2d2d2;
+  overflow-y: auto;
 }
 
 .battle__log p {
@@ -709,11 +864,17 @@ dd {
   }
 
   .enemy__image,
-  .weapon-detail__image,
-  .technique__image {
+  .weapon-detail__image {
     width: 100%;
     height: auto;
     aspect-ratio: 1.5 / 1;
+  }
+
+  .technique__image {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    /* 【修正】モバイル表示でも正方形を保ちます */
   }
 
   .enemy__details {
@@ -793,6 +954,20 @@ dd {
     aspect-ratio: 4 / 3;
   }
 
+  /* 幅が狭い画面ではボスとログの横並びをやめて縦積みに戻す */
+  .battle__top {
+    display: block;
+  }
+
+  .battle__top .battle__log {
+    max-width: 640px;
+    margin: 24px auto 0;
+    padding-top: 24px;
+    padding-left: 0;
+    border-top: 1px solid #d2d2d2;
+    border-left: none;
+  }
+
   .battle__status {
     flex-direction: column;
     gap: 24px;
@@ -838,6 +1013,36 @@ html {
   scroll-behavior: smooth;
 }
 
+/* =========================================================
+   1画面スナップスクロール（CSS Scroll Snap）
+   スクロールコンテナは html。対象セクションには .snap-section を付与する。
+   ========================================================= */
+
+html {
+  scroll-snap-type: y proximity;
+  /* もっと強く吸着させたい場合はこちらに切り替え： */
+  /* scroll-snap-type: y mandatory; */
+}
+
+.snap-section {
+  min-height: 100vh;
+  /* 100dvh非対応ブラウザ向けフォールバック */
+  min-height: 100dvh;
+  scroll-snap-align: start;
+}
+
+/* 横スクロールの武器スライダーが縦スナップの影響を受けないようにする */
+.slider-container {
+  overscroll-behavior-x: contain;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-snap-type: none;
+    scroll-behavior: auto;
+  }
+}
+
 .side-rail {
   position: fixed;
   top: 0;
@@ -853,7 +1058,8 @@ html {
   z-index: 1200;
 }
 
-.side-rail__top {  display: flex;
+.side-rail__top {
+  display: flex;
   flex-direction: column;
   align-items: center;
   gap: 12px;
@@ -862,7 +1068,7 @@ html {
   letter-spacing: .25em;
   writing-mode: vertical-rl;
   text-orientation: upright;
- 
+
 }
 
 .side-rail__bottom {
@@ -912,9 +1118,17 @@ html {
   transition: transform .35s ease, opacity .25s ease, top .35s ease;
 }
 
-.side-rail__hamburger .bar:nth-child(1) { top: 10px; }
-.side-rail__hamburger .bar:nth-child(2) { top: 16px; }
-.side-rail__hamburger .bar:nth-child(3) { top: 22px; }
+.side-rail__hamburger .bar:nth-child(1) {
+  top: 10px;
+}
+
+.side-rail__hamburger .bar:nth-child(2) {
+  top: 16px;
+}
+
+.side-rail__hamburger .bar:nth-child(3) {
+  top: 22px;
+}
 
 .side-rail__hamburger.is-open .bar:nth-child(1) {
   top: 16px;
@@ -1029,9 +1243,17 @@ html {
     transition: transform .35s ease, opacity .25s ease, top .35s ease;
   }
 
-  .mobile-hamburger .bar:nth-child(1) { top: 13px; }
-  .mobile-hamburger .bar:nth-child(2) { top: 20px; }
-  .mobile-hamburger .bar:nth-child(3) { top: 27px; }
+  .mobile-hamburger .bar:nth-child(1) {
+    top: 13px;
+  }
+
+  .mobile-hamburger .bar:nth-child(2) {
+    top: 20px;
+  }
+
+  .mobile-hamburger .bar:nth-child(3) {
+    top: 27px;
+  }
 
   .mobile-hamburger.is-open .bar:nth-child(1) {
     top: 20px;
@@ -1072,30 +1294,185 @@ html {
 
 /* スライダー全体の枠組み */
 .slider-container {
-    width: 100%;
-    overflow: hidden;
-    padding: 20px 0;
-      margin-top: -30px; /* 💡これを追加（上に30px引っ張り上げます） */
+  width: 100%;
+  overflow: hidden;
+  padding: 20px 0;
+  margin-top: -30px;
+  /* 💡これを追加（上に30px引っ張り上げます） */
 }
 
 /* 画像を横一列に並べるコンテナ（元のグリッドの見た目を維持しつつ横並びに） */
 .slider-track {
-    display: flex;
-    white-space: nowrap;
-    width: max-content;
+  display: flex;
+  white-space: nowrap;
+  width: max-content;
 }
 
 /* 各武器カード（リンク）のスタイル */
 .weapon-grid--preview .weapon-card {
-    display: inline-block;
-    flex-shrink: 0;
-    margin-right: 15px; /* 画像（カード）同士の間隔 */
+  display: inline-block;
+  flex-shrink: 0;
+  min-height: 0;
+  /* 【修正】共通ルールのmin-height:164pxを解除し、画像(150px)と枠のサイズを一致させます */
+  margin-right: 15px;
+  /* 画像（カード）同士の間隔 */
 }
 
 /* カードの中の画像サイズを統一する設定 */
 .weapon-grid--preview .weapon-card img {
-    width: 200px;  /* お好みの横幅に調整してください */
-    height: 150px; /* お好みの縦幅に調整してください */
-    object-fit: cover;
-    display: block;
+  width: 200px;
+  /* お好みの横幅に調整してください */
+  height: 200px;
+  /* 【修正】150pxから200pxにして正方形にします */
+  object-fit: cover;
+  display: block;
+}
+
+/* 3. 文字を【画像の中の左上】に浮かせて固定する */
+.hero__title {
+  position: absolute;
+  top: 30px;
+  left: 110px;
+  margin: 0;
+  color: #030303;
+  z-index: 10;
+  font-size: clamp(28px, 6vw, 120px) !important;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6);
+}
+
+/* 新しいテキストを「右下」に配置する設定 */
+.hero__extra-text {
+  position: absolute;
+  bottom: -200px;
+  right: 30px;
+  margin: 0;
+  color: #000000;
+  z-index: 10;
+  font-size: clamp(14px, 2vw, 26px) !important;
+  letter-spacing: .08em;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6);
+  white-space: nowrap;
+}
+
+
+
+/* ==========================================================================
+   ヒーローセクション：完全な「縮図」にする設定（一番下に追記）
+   ========================================================================== */
+
+/* 1. 高さを自動にして崩れを防ぎます */
+.hero {
+  height: auto !important;
+  background: none !important;
+}
+
+/* 2. 画像の幅に文字を100%連動させる設定 */
+.hero__inner {
+  position: relative !important;
+  width: 100% !important;
+  padding-top: 54px !important;
+  padding-bottom: 240px !important;
+  /* 下にはみ出た文字のための余白 */
+  container-type: inline-size !important;
+}
+
+/* 3. 【新機能】画像自体のサイズを画面幅に合わせる設定（これが自動で効きます） */
+.top.image img {
+  width: 100% !important;
+  height: auto !important;
+  display: block !important;
+}
+
+/* 4. 左上のメインタイトル（色と位置をキープしたまま縮図化） */
+.hero__title {
+  position: absolute !important;
+  margin: 0 !important;
+  color: #030303 !important;
+  /* 黒文字を固定 */
+  z-index: 10 !important;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6) !important;
+  top: 2.7cqi !important;
+  left: 9.2cqi !important;
+  /* 左の余白110pxの比率をずっとキープ */
+  font-size: 8.5cqi !important;
+  /* 画像と一緒に縮むサイズ */
+}
+
+/* 5. 新しく追加したテキスト（位置ズレを完全にブロックする絶対位置指定） */
+.hero__extra-text {
+  position: absolute !important;
+  margin: 0 !important;
+  color: #000000 !important;
+  /* 黒文字を固定 */
+  z-index: 10 !important;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6) !important;
+  white-space: nowrap !important;
+
+  /* 【完全縮図化の修正】
+     画像の下枠からはみ出させる位置を、画像の横幅(cqi)を基準にした高さで直接指定します。
+     これでMacをどれだけ縮めても、画像の右下の同じ位置に1ミリも狂わず固定されます。 */
+  top: 73cqi !important;
+  /* パソコンの大画面時の画像の下枠からはみ出た位置に固定 */
+  right: 2.5cqi !important;
+  /* 右のフチ（30px相当）の比率をずっとキープ */
+
+  font-size: 2.1cqi !important;
+  /* 画像と一緒に縮むサイズ */
+}
+
+/* 名前の箇条書きリスト全体の調整（文字サイズ・位置・強制左移動） */
+.site-footer__member-list {
+  display: flex !important;
+  flex-direction: column !important;
+  padding-left: 0 !important;
+  list-style: none !important;
+
+  font-size: 1.0rem;
+  /* 文字の大きさ */
+  margin-top: 60px !important;
+  /* 上の空白（Arsenalとの隙間） */
+
+  /* 【強力な左移動設定】 */
+  width: max-content !important;
+  /* 横幅を文字の長さに合わせる */
+  align-self: flex-start !important;
+  /* 親要素がflexでも強制的に左端へ配置する */
+  text-align: left !important;
+  /* 中の文字もすべて左揃えにする */
+  margin-left: 0 !important;
+  /* 左端にくっつけます（隙間が欲しい場合は 20px 等に） */
+  margin-right: auto !important;
+
+}
+
+/* 1番目の項目（creaters）の下側にだけ、空白を作ります */
+.site-footer__member-list li:first-child {
+  margin-bottom: 30px !important;
+  /* creatersと名前の間の隙間 */
+}
+
+/* リスト全体のデザイン調整（他のナビゲーションと同じ扱いにする） */
+.site-footer__member-list {
+  display: flex;
+  flex-direction: column;
+  padding-left: 0;
+  list-style: none;
+  font-size: 1.0rem;
+  text-align: left;
+  margin: 0px 0 0;
+}
+
+/* クリエイタータイトルの下の空白 */
+.site-footer__member-title {
+  font-weight: bold;
+  /* タイトルを少し太字に（不要なら消してください） */
+  margin-bottom: 30px;
+  /* creatersと名前の間の隙間 */
+
+}
+
+.big-letter {
+  font-size: 2.0em;
+  /* 好みの大きさに調整してください */
+  color: #ff0000;
 }
