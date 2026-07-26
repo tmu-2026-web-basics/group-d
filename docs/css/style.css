@@ -535,6 +535,17 @@ dd {
   color: var(--paper);
 }
 
+/* 【修正】weapon1〜10「この武器で戦う」ボタンだけ配色を反転（黒→押したらpale） */
+#fightButton {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+#fightButton:hover {
+  background: var(--pale);
+  color: var(--ink);
+}
+
 .weapon-grid--small {
   width: 540px;
   grid-template-columns: repeat(3, 1fr);
@@ -1071,6 +1082,13 @@ html {
 
 }
 
+/* 【追加】「A」テキストをロゴ画像に差し替え。88px幅のサイドレール枠ギリギリまで大きく見せる */
+.side-rail__logo {
+  width: 124px;
+  height: auto;
+  display: block;
+}
+
 .side-rail__bottom {
   display: flex;
   flex-direction: column;
@@ -1360,9 +1378,11 @@ html {
    ヒーローセクション：完全な「縮図」にする設定（一番下に追記）
    ========================================================================== */
 
-/* 1. 高さを自動にして崩れを防ぎます */
+/* 1. 【修正】ビューポートにぴったり収まる1画面ぶんの高さに固定します */
 .hero {
-  height: auto !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  overflow: hidden !important;
   background: none !important;
 }
 
@@ -1370,16 +1390,23 @@ html {
 .hero__inner {
   position: relative !important;
   width: 100% !important;
-  padding-top: 54px !important;
-  padding-bottom: 240px !important;
-  /* 下にはみ出た文字のための余白 */
+  height: 100% !important;
+  padding-top: 0 !important; /* 【修正】画面ぴったり表示のため、はみ出た文字用の余白は解除 */
+  padding-bottom: 0 !important; /* 【修正】同上 */
   container-type: inline-size !important;
 }
 
-/* 3. 【新機能】画像自体のサイズを画面幅に合わせる設定（これが自動で効きます） */
-.top.image img {
+.top.image,
+.end.image {
+  height: 100%;
+}
+
+/* 3. 【修正】画像が画面の縦横にぴったり収まるようcoverでトリミングします（index.html / end.html 共通） */
+.top.image img,
+.end.image img {
   width: 100% !important;
-  height: auto !important;
+  height: 100% !important;
+  object-fit: cover !important;
   display: block !important;
 }
 
